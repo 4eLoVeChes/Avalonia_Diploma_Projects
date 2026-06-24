@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:vm="clr-namespace:TheMovies.MainViewModel"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+        x:CompileBindings="False"
+        x:Class="TheMovies.MainWindow"
+        Title="TheMovies">
+    
+    <Window.DataContext>
+		<vm:MainViewModel/>
+    </Window.DataContext>
+
+    <StackPanel>
+		<TextBlock Text="Films Project"
+                   FontSize="22"
+                   FontWeight="Bold"/>
+
+        <TextBlock Text="{Binding Info}"
+                   FontWeight="SemiBold"/>
+
+        <ProgressBar IsIndeterminate="{Binding IsLoading}"
+                     IsVisible="{Binding IsLoading}"
+                     Height="12"/>
+
+        <Button Content="Загрузить данные"
+                Command="{Binding LoadClickMoviesCommand}"/>
+
+		<Button Content="Добавить Фильм"
+			   Command="{Binding OpenAddMoviesCommand}"/>
+
+        <DataGrid ItemsSource="{Binding Movies}"
+                  AutoGenerateColumns="True"
+                  IsReadOnly="True"/>
+            </StackPanel>
+        </Window>
+
+

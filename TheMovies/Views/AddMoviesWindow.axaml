@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:TheMovies.MainViewModel"
+        x:Class="TheMovies.AddMoviesWindow"
+        Title="Добавить фильм"
+        Width="350" Height="300">
+	<StackPanel Margin="10" Spacing="10">
+		<TextBlock Text="Добавление фильма" FontSize="17" FontWeight="Bold"/>
+		<TextBox Text="{Binding Name}" Watermark="Название"/>
+		<TextBox Text="{Binding Rating}" Watermark="Рейтинг"/>
+		<TextBox Text="{Binding Genres_Id}" Watermark="ID жанра"/>
+		<Button Command="{Binding AddClickMoviesCommand}" Content="Добавить"/>
+		<ProgressBar IsIndeterminate="{Binding IsLoading}"
+                     IsVisible="{Binding IsLoading}"
+                     Height="12"/>
+	</StackPanel>
+</Window>
